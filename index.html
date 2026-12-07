@@ -31,20 +31,20 @@ input:focus-visible,.btn:focus-visible{outline:2px solid var(--teal);outline-off
 <canvas id="dots" aria-hidden="true"></canvas>
 <main class="panel" id="panel">
  <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
- <div class="hud live">Secure access · Webinar</div>
+ <div class="hud live">Restricted · Operator access</div>
  <div class="logo" role="img" aria-label="Wealthbuilder"><svg width="38" height="28" viewBox="0 0 90 66"><g fill="#15171a"><path d="M3 4.5h12l16.5 57h-12z"/><path d="M19.5 61.5h12L51 12H39z"/><path d="M39 12h12l19.5 49.5h-12z"/><path d="M58.5 61.5h12L87 4.5H75z"/><path d="M39 12h12l-6-7.5z"/></g><path fill="#2e8a57" d="M40.5 61.5v-12l4.5-6 4.5 6v12z"/></svg></div>
  <h1>Luxury <span>Heat Map</span></h1>
- <p>Enter the passcode from the webinar to open the map.</p>
+ <p>Live intel on every $3M+ scattered-lot new build in America. Key in to go live.</p>
  <form id="f" autocomplete="off">
-  <label class="hud" for="pw" style="display:block;margin-bottom:8px">Passcode</label>
+  <label class="hud" for="pw" style="display:block;margin-bottom:8px">Access key</label>
   <input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
-  <button class="btn" id="go">Unlock map</button>
+  <button class="btn" id="go">Engage</button>
   <div class="msg" id="msg" role="status" aria-live="polite"></div>
  </form>
 </main>
 <script>
 (()=>{
-const ITER=600000,VER='mxd5dauc',KEY='lhm-key';
+const ITER=600000,VER='mxd5kgvr',KEY='lhm-key';
 const $=id=>document.getElementById(id),C=crypto.subtle;
 const blob=fetch('map.bin?v='+VER,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});
 const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),unb64=s=>Uint8Array.from(atob(s),ch=>ch.charCodeAt(0));
@@ -64,15 +64,15 @@ try{const s=localStorage.getItem(KEY);if(s){const [v,k]=s.split(':');
   C.importKey('raw',unb64(k),'AES-GCM',false,['decrypt']).then(open).catch(()=>localStorage.removeItem(KEY));}}catch(e){}
 $('f').onsubmit=async e=>{
   e.preventDefault();const pw=$('pw').value.trim(),m=$('msg'),go=$('go');if(!pw)return;
-  go.disabled=true;m.className='msg';m.textContent='Verifying…';
+  go.disabled=true;m.className='msg';let si=0;const L=['Handshake','Deriving key','Decrypting intel','Locking on targets'];m.textContent=L[0];const tk=setInterval(()=>{m.textContent=L[Math.min(++si,L.length-1)]},450);
   try{
     const key=await derive(pw);
     try{const raw=await C.exportKey('raw',key);const k=await C.importKey('raw',raw,'AES-GCM',false,['decrypt']);
       await open(k);try{localStorage.setItem(KEY,VER+':'+b64(raw));}catch(e){}
     }catch(err){throw 'bad'}
   }catch(err){
-    go.disabled=false;m.className='msg err';
-    m.textContent=err==='bad'?'Wrong passcode. Try again.':'Could not load the map. Refresh and try again.';
+    clearInterval(tk);go.disabled=false;m.className='msg err';
+    m.textContent=err==='bad'?'Access denied. Key rejected.':'Signal lost. Refresh and re-engage.';
     $('panel').classList.remove('shake');void $('panel').offsetWidth;$('panel').classList.add('shake');$('pw').select();
   }
 };
