@@ -16,9 +16,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .hud{font:500 12px/1.7 'JetBrains Mono',monospace;letter-spacing:.16em;color:#8fa29d;text-transform:uppercase}
 .live:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--teal);margin-right:10px;box-shadow:0 0 10px var(--teal);animation:bl 1.6s infinite}
 @keyframes bl{50%{opacity:.35}}
-.logo{width:56px;height:56px;border-radius:14px;background:linear-gradient(160deg,#ffffff,#d9f3e8);display:grid;place-items:center;box-shadow:0 0 30px #6ee7c833;margin:18px 0 16px}
-h1{font-size:32px;line-height:1.05;margin:0 0 8px;font-weight:700;letter-spacing:-.02em}h1 span{color:var(--teal)}
-p{color:var(--mute);margin:0 0 22px}
+.logo{width:56px;height:56px;border-radius:14px;margin-left:auto!important;margin-right:auto!important;background:linear-gradient(160deg,#ffffff,#d9f3e8);display:grid;place-items:center;box-shadow:0 0 30px #6ee7c833;margin:18px 0 16px}
+h1{text-align:center;font-size:32px;line-height:1.05;margin:0 0 8px;font-weight:700;letter-spacing:-.02em}h1 span{color:var(--teal)}
+p{color:var(--mute);margin:0 0 22px;text-align:center}
+.panel>.hud.live{text-align:center}
 input{width:100%;font:600 17px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--ink);background:#0a0e0d;border:1px solid #2a3331;border-radius:14px;padding:13px 16px;min-height:48px}
 input:focus-visible,.btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .btn{width:100%;margin-top:12px;font:600 15px Inter,sans-serif;color:#06110e;background:var(--teal);border:0;border-radius:14px;padding:12px 20px;min-height:48px;cursor:pointer;box-shadow:0 0 24px #6ee7c840}
@@ -55,7 +56,7 @@ input:focus-visible,.btn:focus-visible{outline:2px solid var(--teal);outline-off
  <h1>Luxury <span>Heat Map</span></h1>
  <p>Live intel on every $3M+ scattered-lot new build in America. Key in to go live.</p>
  <form id="f" autocomplete="off">
-  <label class="hud" for="pw" style="display:block;margin-bottom:8px">Access key</label>
+  <label class="hud" for="pw" style="display:block;margin-bottom:8px;text-align:center">Access key</label>
   <input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
   <button class="btn" id="go">Engage</button>
   <div class="msg" id="msg" role="status" aria-live="polite"></div>
@@ -63,7 +64,7 @@ input:focus-visible,.btn:focus-visible{outline:2px solid var(--teal);outline-off
 </main>
 <script>
 (()=>{
-const ITER=600000,VER='mxdw88jz',KEY='lhm-key';
+const ITER=600000,VER='mxdwbddi',KEY='lhm-key';
 const $=id=>document.getElementById(id),C=crypto.subtle;
 const blob=fetch('map.bin?v='+VER,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});
 const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),unb64=s=>Uint8Array.from(atob(s),ch=>ch.charCodeAt(0));
