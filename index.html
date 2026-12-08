@@ -64,7 +64,7 @@ input:focus-visible,.btn:focus-visible{outline:2px solid var(--teal);outline-off
 </main>
 <script>
 (()=>{
-const ITER=600000,VER='mxeeqtg3',KEY='lhm-key';
+const ITER=600000,VER='mxeez164',KEY='lhm-key';
 const $=id=>document.getElementById(id),C=crypto.subtle;
 const blob=fetch('map.bin?v='+VER,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});
 const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),unb64=s=>Uint8Array.from(atob(s),ch=>ch.charCodeAt(0));
