@@ -47,7 +47,9 @@ input:focus-visible,.btn:focus-visible{outline:2px solid var(--teal);outline-off
 .iris{position:fixed;inset:0;z-index:6;pointer-events:none;clip-path:circle(0% at 50% 50%);animation:iris .55s cubic-bezier(.65,0,.35,1) forwards}
 @keyframes iris{to{clip-path:circle(150% at 50% 50%)}}
 @media (prefers-reduced-motion:reduce){.live:before,.shake,.panel.busy,.rip{animation:none}.panel.ok .scan,.panel.shut,.iris,.panel.ok .corner{animation-duration:.01s}}
-</style></head><body>
+</style><script>try{if(localStorage.getItem('lhm-key')){var d=document.documentElement;d.className='auto';d.style.background=localStorage.getItem('lhm-bg')||'#ffffff';}}catch(e){}</script>
+<style>.auto body{visibility:hidden}</style>
+</head><body>
 <canvas id="dots" aria-hidden="true"></canvas>
 <main class="panel" id="panel">
  <i class="scan"></i><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
@@ -64,8 +66,9 @@ input:focus-visible,.btn:focus-visible{outline:2px solid var(--teal);outline-off
 </main>
 <script>
 (()=>{
-const ITER=600000,VER='mxefpqfo',KEY='lhm-key';
+const ITER=600000,VER='mxf0lmz9',KEY='lhm-key';
 const $=id=>document.getElementById(id),C=crypto.subtle;
+const reveal=()=>{const d=document.documentElement;d.classList.remove('auto');d.style.background='';};
 const blob=fetch('map.bin?v='+VER,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});
 const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),unb64=s=>Uint8Array.from(atob(s),ch=>ch.charCodeAt(0));
 async function open(key){
@@ -81,7 +84,7 @@ async function derive(pass){
 }
 // returning visitor on this device: skip the screen
 try{const s=localStorage.getItem(KEY);if(s){const [v,k]=s.split(':');
-  C.importKey('raw',unb64(k),'AES-GCM',false,['decrypt']).then(open).catch(()=>localStorage.removeItem(KEY));}}catch(e){}
+  C.importKey('raw',unb64(k),'AES-GCM',false,['decrypt']).then(open).catch(()=>{localStorage.removeItem(KEY);reveal();});}}catch(e){}
 $('go').addEventListener('pointerdown',e=>{const b=$('go'),r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),d=document.createElement('span');d.className='rip';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(d);setTimeout(()=>d.remove(),650);});
 $('f').onsubmit=async e=>{
   e.preventDefault();const pw=$('pw').value.trim(),m=$('msg'),go=$('go');if(!pw)return;
@@ -94,13 +97,13 @@ $('f').onsubmit=async e=>{
       clearInterval(tk);const pn=$('panel');pn.classList.remove('busy');pn.classList.add('ok');
       m.textContent='Access granted · Welcome, operator';go.textContent='✓ Unlocked';
       let html=new TextDecoder().decode(pt);
-      const light=/let LT=true/.test(html)||(()=>{try{return localStorage.getItem('hmTheme')==='light'}catch(e){return false}})();
+      const light=/let LT=true/.test(html)||(()=>{try{return localStorage.getItem('hmTheme')==='light'}catch(e){return false}})();try{localStorage.setItem('lhm-bg',light?'#ffffff':'#0d0f0f');}catch(e){}
       const sleep=t=>new Promise(r=>setTimeout(r,t));
       await sleep(430);warp=1;pn.classList.add('shut');
       await sleep(240);const ir=document.createElement('div');ir.className='iris';
       ir.style.background=light?'radial-gradient(circle at 50% 50%,#ffffff 0,#f4f4f4 70%)':'radial-gradient(circle at 50% 50%,#13201d 0,#0d0f0f 60%)';document.body.appendChild(ir);
       await sleep(560);
-      const fade='<style id="lhm-in">html{background:'+(light?'#ffffff':'#0d0f0f')+'}body{animation:lhmIn .6s cubic-bezier(.2,.8,.2,1) both}@keyframes lhmIn{from{opacity:0;transform:scale(1.015);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}@media (prefers-reduced-motion:reduce){body{animation:none}}</style>';
+      const fade='<style id="lhm-in">html{background:'+(light?'#ffffff':'#0d0f0f')+'}body{animation:lhmIn .35s ease-out both}@keyframes lhmIn{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){body{animation:none}}</style>';
       html=html.replace(/<\/head>/i,fade+'</head>');
       document.open();document.write(html);document.close();
       setTimeout(()=>{const s=document.getElementById('lhm-in');if(s)s.remove();},900);
